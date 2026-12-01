@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+  Author: Nick Delevaux
+  GU username: YOUR-GU-USERNAME
+  Course: BMIS 235 - HTML-4
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nick Delevaux">
+<title>Accounting</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="macroeconomics.html">Macroeconomics</a>
+    <a href="business-law.html">Business Law</a>
+    <a href="accounting.html" aria-current="page">Accounting</a>
+</nav>
+
+<h1>Accounting</h1>
+<p style="text-align:center;">Chapter 11: Relevant Costs for Decision Making</p>
+
+<div class="study">
+
+  <section class="study-section" aria-labelledby="mc-heading">
+    <h2 id="mc-heading" class="study-heading">Conceptual Multiple Choice</h2>
+    <p class="study-intro">Pick an answer. Press Hint if you&rsquo;re stuck, or Answer to flip the card and see why.</p>
+    <div id="acct-mc"></div>
+  </section>
+
+  <section class="study-section" aria-labelledby="tf-heading">
+    <h2 id="tf-heading" class="study-heading">True or False</h2>
+    <p class="study-intro">Your score counts first tries only.</p>
+    <div id="acct-tf"></div>
+  </section>
+
+  <section class="study-section" aria-labelledby="wp-heading">
+    <h2 id="wp-heading" class="study-heading">Practice Word Problems</h2>
+    <p class="study-intro">Work it out on paper first, then reveal the answer and explanation.</p>
+    <div id="acct-problems"></div>
+  </section>
+
+</div>
+
+<footer>Built by Nick Delevaux &middot; BMIS 235</footer>
+
+<script src="study.js"></script>
+<script>
+/* ===== MULTIPLE CHOICE: Chapter 11 Day 5 and Day 6 worksheets ===== */
+var acctMC = [
+  {
+    q: 'A company has one constrained resource and unlimited demand. To get the most profit, it should give priority to the product with the highest:',
+    options: ['Selling price per unit', 'Contribution margin per unit', 'Contribution margin per unit of the constrained resource', 'Gross margin percentage'],
+    answer: 2,
+    hint: 'Remember the three steps: (1) unit CM, (2) quantity of the constraint per unit, (3) divide 1 by 2.',
+    explain: 'The constrained resource is what limits output, so rank products by how much CM each <em>unit of that resource</em> earns. In class, Product Y had the higher unit CM ($50 vs. $40), but Product X earned $80 per labor hour vs. $33.33, so X comes first.'
+  },
+  {
+    q: 'Which of the following is <strong>false</strong> about segmented income statements?',
+    options: ['If segment margin is positive, the segment should not be dropped.', 'Traceable fixed expenses are those that would be eliminated if a segment were dropped.', 'Common fixed expenses will continue whether a segment is kept or dropped.', 'Common fixed expenses should be allocated to segments.'],
+    answer: 3,
+    hint: 'Which kind of fixed expense belongs only in the &ldquo;Total&rdquo; column?',
+    explain: 'Common fixed expenses should <strong>not</strong> be allocated to segments. They go in the totals column only, because they continue no matter which segments are kept. Allocating them can make a profitable segment look like a loser.'
+  },
+  {
+    q: 'A segment has a contribution margin of $7,000 and allocated fixed expenses of $22,000, none of which are avoidable. If the segment is dropped, company net operating income will:',
+    options: ['Increase by $15,000', 'Decrease by $15,000', 'Increase by $7,000', 'Decrease by $7,000'],
+    answer: 3,
+    hint: 'If none of the fixed expenses go away, what is the only thing the company actually loses?',
+    explain: 'The $22,000 of fixed expenses stays whether the segment is kept or not, so it is irrelevant. Dropping the segment loses $65,000 of sales but saves $58,000 of variable expenses, which is a <strong>$7,000 decrease</strong>. That is the same as the lost contribution margin.'
+  },
+  {
+    q: 'A <strong>relevant cost</strong> is a cost that:',
+    options: ['Has already been incurred', 'Differs between the alternatives being considered', 'Is always a variable cost', 'Is included in the unit product cost'],
+    answer: 1,
+    hint: 'Ask yourself: does this cost change depending on which option I choose?',
+    explain: 'Relevant costs are <strong>future costs that differ between alternatives</strong> (differential costs). Costs that are the same either way, and sunk costs that already happened, should be ignored.'
+  },
+  {
+    q: 'Caroline Co. spent $48,000 to produce cornmeal and is deciding whether to sell it now or process it further into tortillas. The $48,000 is:',
+    options: ['A sunk cost that is not relevant to the decision', 'A relevant cost because it was a large expense', 'An opportunity cost of processing further', 'A differential cost that should be added to the tortilla cost'],
+    answer: 0,
+    hint: 'Will the $48,000 change based on what Caroline decides to do next?',
+    explain: 'The $48,000 has already been spent and is the same no matter what Caroline decides, so it is a <strong>sunk cost</strong>. Joint costs before the split-off point are always ignored in sell or process further decisions.'
+  },
+  {
+    q: 'In a sell or process further decision, a product should be processed further when:',
+    options: ['Its total sales value after processing is greater than its joint cost', 'The extra revenue from processing is greater than the extra processing cost', 'It has the highest sales value at the split-off point', 'Joint costs are allocated evenly to every product'],
+    answer: 1,
+    hint: 'Only look at what happens <em>after</em> the split-off point.',
+    explain: 'Continue processing if <strong>extra revenue &gt; extra processing cost</strong> incurred after split-off. Example: Caroline earns $10,000 more by selling tortillas but spends only $5,500 more to make them, so profit rises $4,500.'
+  },
+  {
+    q: 'A company with idle capacity gets a one-time special order. Assuming fixed costs don&rsquo;t change, it should accept the order if the special price is greater than:',
+    options: ['The variable (differential) cost of filling the order', 'The normal selling price', 'The full unit product cost, including fixed overhead', 'Zero, because any sale adds revenue'],
+    answer: 0,
+    hint: 'With idle capacity, which costs actually go up if the order is accepted?',
+    explain: 'With idle capacity, fixed costs don&rsquo;t change, so only the <strong>differential costs</strong> (usually variable costs) are relevant. If the price covers those costs, net operating income goes up. Example: Jet, Inc. sells 3,000 units at $10 with $8 variable cost, which adds $6,000.'
+  },
+  {
+    q: 'In a make or buy decision, which cost is usually <strong>not</strong> relevant?',
+    options: ['Direct materials used to make the part', 'A supervisor&rsquo;s salary that goes away if the part is bought', 'General factory overhead that stays the same either way', 'Rent the company could earn on the freed-up space'],
+    answer: 2,
+    hint: 'Look for the cost that stays exactly the same whether you make or buy.',
+    explain: 'General factory overhead that is <strong>unaffected by the decision</strong> doesn&rsquo;t differ between the two options, so it is ignored. Direct materials, an avoidable supervisor salary, and possible rental income all change with the decision, so they are relevant.'
+  },
+  {
+    q: 'If a company buys a part instead of making it, it can rent out the freed-up factory space for $150,000 a year. In the make or buy analysis, this $150,000 is:',
+    options: ['An opportunity cost of making the part, which favors buying', 'Ignored, because rent is a fixed cost', 'A sunk cost', 'A common fixed expense'],
+    answer: 0,
+    hint: 'If the company keeps making the part, what does it give up?',
+    explain: 'Making the part means giving up $150,000 of rent, so it is an <strong>opportunity cost of making</strong> (a benefit of buying). In the class example, that rent was the reason buying came out $20,000 better.'
+  },
+  {
+    q: 'Which of the following describes a <strong>special order</strong>?',
+    options: ['A recurring order from the company&rsquo;s biggest customer', 'Any order priced above the normal selling price', 'A one-time order that is not part of the company&rsquo;s normal ongoing business', 'An order that must be produced using overtime labor'],
+    answer: 2,
+    hint: 'Think about how often it happens and whether it affects regular sales.',
+    explain: 'A special order is a <strong>one-time order that isn&rsquo;t part of normal ongoing business</strong>. When analyzing it, only the differential costs and benefits are relevant.'
+  }
+];
+
+/* ===== TRUE OR FALSE ===== */
+var acctTF = [
+  {
+    q: 'Variable costs are always relevant when making decisions.',
+    options: ['True', 'False'],
+    answer: 1,
+    hint: 'Think about George&rsquo;s Gear and the variable marketing expenses on the special order.',
+    explain: '<strong>False.</strong> A variable cost is only relevant if it differs between the alternatives. George&rsquo;s Gear won&rsquo;t pay variable marketing expenses on the special order, so those costs aren&rsquo;t differential and are ignored.'
+  },
+  {
+    q: 'If a segment&rsquo;s segment margin is positive, the segment generally should not be dropped.',
+    options: ['True', 'False'],
+    answer: 0,
+    hint: 'Segment margin = contribution margin minus traceable fixed expenses. What happens to it if the segment is dropped?',
+    explain: '<strong>True.</strong> A positive segment margin means the segment covers its own traceable costs and helps pay common fixed expenses. Dropping it would lower total net operating income.'
+  },
+  {
+    q: 'Common fixed expenses will continue whether a segment is kept or dropped.',
+    options: ['True', 'False'],
+    answer: 0,
+    hint: 'What is the difference between a traceable fixed expense and a common one?',
+    explain: '<strong>True.</strong> Common fixed expenses support the whole company, so they don&rsquo;t go away when one segment is dropped. That is why they belong in the totals column only.'
+  },
+  {
+    q: 'Joint costs should be allocated to each product and included when deciding whether to sell at split-off or process further.',
+    options: ['True', 'False'],
+    answer: 1,
+    hint: 'Joint costs happen <em>before</em> the split-off point. Do they change based on the decision?',
+    explain: '<strong>False.</strong> Joint costs are the same no matter what you do after split-off, so they are irrelevant. Compare only the extra revenue to the extra processing cost.'
+  },
+  {
+    q: 'When a resource is constrained, the product with the highest contribution margin per unit should always be produced first.',
+    options: ['True', 'False'],
+    answer: 1,
+    hint: 'Product Y had a $50 unit CM and Product X had $40. Which one came first?',
+    explain: '<strong>False.</strong> Rank products by <strong>CM per unit of the constrained resource</strong>. Product X ($40 CM &divide; 0.5 hours = $80 per hour) beats Product Y ($50 CM &divide; 1.5 hours = $33.33 per hour).'
+  }
+];
+
+/* ===== WORD PROBLEMS ===== */
+var acctProblems = [
+  {
+    q: '<strong>Make or Buy: Essex Company</strong><br>' +
+       'Essex makes <strong>20,000</strong> units of part 4A each year. The unit product cost is:' +
+       '<div class="ptable-wrap"><table class="ptable"><tbody>' +
+       '<tr><td>Direct materials</td><td>$9</td></tr>' +
+       '<tr><td>Direct labor</td><td>5</td></tr>' +
+       '<tr><td>Variable overhead</td><td>1</td></tr>' +
+       '<tr><td>Depreciation of special equipment</td><td>3</td></tr>' +
+       '<tr><td>Supervisor&rsquo;s salary</td><td>2</td></tr>' +
+       '<tr><td>General factory overhead</td><td>10</td></tr>' +
+       '<tr class="total"><td>Unit product cost</td><td>$30</td></tr>' +
+       '</tbody></table></div>' +
+       'A supplier offers to sell the part for <strong>$25</strong>. General factory overhead won&rsquo;t change, the depreciation continues, and the supervisor ($40,000 salary) will be let go if Essex buys. <strong>Should Essex make or buy, and what is the impact on NOI if it buys?</strong>',
+    hints: [
+      'Only costs that go away if Essex buys are relevant. Cross out depreciation and general factory overhead.',
+      'Relevant cost to make = (DM + DL + VOH) &times; 20,000 + the $40,000 supervisor salary.',
+      'Compare that total to 20,000 &times; $25.'
+    ],
+    answer: '<strong>Make the part.</strong> Making costs $340,000 and buying costs $500,000, so buying would <strong>decrease NOI by $160,000</strong>.',
+    explain: '<div class="ptable-wrap"><table class="ptable"><thead><tr><th>Relevant cost (20,000 units)</th><th>Make</th><th>Buy</th></tr></thead><tbody>' +
+             '<tr><td>Outside purchase price ($25)</td><td>&ndash;</td><td>$500,000</td></tr>' +
+             '<tr><td>Direct materials ($9)</td><td>180,000</td><td>&ndash;</td></tr>' +
+             '<tr><td>Direct labor ($5)</td><td>100,000</td><td>&ndash;</td></tr>' +
+             '<tr><td>Variable overhead ($1)</td><td>20,000</td><td>&ndash;</td></tr>' +
+             '<tr><td>Supervisor&rsquo;s salary</td><td>40,000</td><td>&ndash;</td></tr>' +
+             '<tr><td>Depreciation, general factory OH</td><td>&ndash;</td><td>&ndash;</td></tr>' +
+             '<tr class="total"><td>Total</td><td>$340,000</td><td>$500,000</td></tr>' +
+             '</tbody></table></div>' +
+             '<p>Depreciation and general factory overhead continue either way, so they are not relevant. The $30 unit cost makes the $25 offer look cheap, but the real cost to make is only $340,000 &divide; 20,000 = $17 per part.</p>'
+  },
+  {
+    q: '<strong>Special Order: George&rsquo;s Gear Company</strong><br>' +
+       'GGC sells knapsacks for $40. Costs per knapsack:' +
+       '<div class="ptable-wrap"><table class="ptable"><tbody>' +
+       '<tr><td>Direct materials</td><td>$10</td></tr>' +
+       '<tr><td>Direct labor</td><td>6</td></tr>' +
+       '<tr><td>Variable manufacturing OH</td><td>2</td></tr>' +
+       '<tr><td>Variable marketing expenses</td><td>1</td></tr>' +
+       '<tr><td>Fixed manufacturing OH*</td><td>5</td></tr>' +
+       '<tr class="total"><td>Total</td><td>$24</td></tr>' +
+       '</tbody></table></div>' +
+       '<em>*$500,000 fixed MOH &divide; 100,000 knapsacks</em><br><br>' +
+       'GGC has idle capacity and gets a one-time order from Jack&rsquo;s Department Store for <strong>20,000 knapsacks at $21</strong>. GGC won&rsquo;t pay variable marketing expenses on this order. <strong>How would accepting it affect operating income?</strong>',
+    hints: [
+      'With idle capacity, total fixed MOH ($500,000) doesn&rsquo;t change. Ignore the $5.',
+      'Variable marketing isn&rsquo;t paid on this order, so ignore the $1 too.',
+      'Relevant cost per unit = $10 + $6 + $2. Compare it to the $21 price.'
+    ],
+    answer: '<strong>Accept the order.</strong> Operating income <strong>increases by $60,000</strong>.',
+    explain: '<div class="ptable-wrap"><table class="ptable"><tbody>' +
+             '<tr><td>Increase in revenue (20,000 &times; $21)</td><td>$420,000</td></tr>' +
+             '<tr><td>Increase in costs (20,000 &times; $18)</td><td>(360,000)</td></tr>' +
+             '<tr class="total"><td>Increase in operating income</td><td>$60,000</td></tr>' +
+             '</tbody></table></div>' +
+             '<p>The relevant cost is $18 (DM $10 + DL $6 + variable MOH $2). The $5 of fixed MOH is an allocation that won&rsquo;t change, and there are no marketing costs on this order. $21 is below the $24 &ldquo;full cost,&rdquo; but each knapsack still adds $3 of profit.</p>'
+  },
+  {
+    q: '<strong>Constrained Resource: Products X and Y</strong>' +
+       '<div class="ptable-wrap"><table class="ptable"><thead><tr><th>Product</th><th>Sales price</th><th>DM</th><th>DL</th><th>Var. MOH</th></tr></thead><tbody>' +
+       '<tr><td>X</td><td>$55</td><td>$2</td><td>$12</td><td>$1</td></tr>' +
+       '<tr><td>Y</td><td>$92</td><td>$5</td><td>$36</td><td>$1</td></tr>' +
+       '</tbody></table></div>' +
+       'Direct labor costs <strong>$24 per hour</strong> and is the constraint. Demand for both products is unlimited. <strong>Which product should the company make first?</strong> Show the CM per direct labor hour for each.',
+    hints: [
+      'Step 1: unit CM = sales price &minus; (DM + DL + variable MOH).',
+      'Step 2: labor hours per unit = DL cost &divide; $24 per hour.',
+      'Step 3: CM per labor hour = Step 1 &divide; Step 2.'
+    ],
+    answer: '<strong>Make Product X first.</strong> X earns <strong>$80 per DLH</strong> and Y earns <strong>$33.33 per DLH</strong>.',
+    explain: '<div class="ptable-wrap"><table class="ptable"><thead><tr><th></th><th>Product X</th><th>Product Y</th></tr></thead><tbody>' +
+             '<tr><td>1. Unit CM</td><td>$55 &minus; $15 = $40</td><td>$92 &minus; $42 = $50</td></tr>' +
+             '<tr><td>2. Labor hours per unit</td><td>$12 &divide; $24 = 0.5</td><td>$36 &divide; $24 = 1.5</td></tr>' +
+             '<tr class="total"><td>3. CM per DLH (1 &divide; 2)</td><td>$80.00</td><td>$33.33</td></tr>' +
+             '</tbody></table></div>' +
+             '<p>Y has the higher unit CM, but it uses three times as much of the scarce labor. Since labor is what limits output, X earns more profit per hour.</p>'
+  }
+];
+
+Study.quiz(document.getElementById('acct-mc'), acctMC);
+Study.quiz(document.getElementById('acct-tf'), acctTF);
+Study.problems(document.getElementById('acct-problems'), acctProblems);
+</script>
+
+</body>
+</html>
