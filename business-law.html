@@ -22,22 +22,240 @@
 </nav>
 
 <h1>Business Law</h1>
+<p style="text-align:center;">Modules 19, 20, 22, 23 &amp; 24: Partnerships, LPs &amp; LLCs, Shareholder Rights, Corporate Management, Catholic Intellectual Tradition</p>
 
-<!-- ===== COMING SOON ======================================================
-     Three 10-question quizzes from the current module go here:
-       1. Fill in the blank with 4-5 answer choices
-       2. True or false
-       3. Fill in the blank (typed answer)
-     Each one uses Study.quiz(...) from study.js, so it gets the same
-     Next, Back, Reset, Hint and Answer buttons as Accounting.
-     ===================================================================== -->
-<div class="placeholder">
-    <h2 class="study-heading">Practice Quizzes Coming Soon</h2>
-    <p>Three 10-question quizzes from the current module: fill in the blank with answer choices, true or false, and fill in the blank.</p>
-    <p>Each quiz will have Next, Back, Reset, Hint and Answer buttons.</p>
+<div class="study">
+
+  <section class="study-section" aria-labelledby="q1-heading">
+    <h2 id="q1-heading" class="study-heading">Quiz 1: Fill in the Blank (Choices)</h2>
+    <p class="study-intro">Pick the word or phrase that fills the blank.</p>
+    <div id="law-quiz1"></div>
+  </section>
+
+  <section class="study-section" aria-labelledby="q2-heading">
+    <h2 id="q2-heading" class="study-heading">Quiz 2: True or False</h2>
+    <p class="study-intro">Your score counts first tries only.</p>
+    <div id="law-quiz2"></div>
+  </section>
+
+  <section class="study-section" aria-labelledby="q3-heading">
+    <h2 id="q3-heading" class="study-heading">Quiz 3: Fill in the Blank</h2>
+    <p class="study-intro">Type the missing word or phrase and press Check. Capitalization doesn&rsquo;t matter.</p>
+    <div id="law-quiz3"></div>
+  </section>
+
 </div>
 
 <footer>Built by Nick Delevaux &middot; BMIS 235</footer>
+
+<script src="study.js"></script>
+<script>
+/* ===== QUIZ 1: fill in the blank with answer choices ===== */
+var lawQuiz1 = [
+  {
+    q: '<em>(M19 Partnerships)</em><br>A partnership is an association of two or more persons to carry on as ________ a business for profit.',
+    options: ['agents', 'co-owners', 'employees', 'shareholders', 'creditors'],
+    answer: 1,
+    hint: 'Partnership and agency are both consensual and fiduciary, but partners are something agents are not.',
+    explain: 'Partners are <strong>co-owners</strong>. That is the key difference from agency: both are consensual and fiduciary, but partners own the business and agents do not.'
+  },
+  {
+    q: '<em>(M19 Partnerships)</em><br>The strongest evidence that a partnership exists is the sharing of ________.',
+    options: ['gross returns', 'a fixed payment', 'profits and losses', 'skill or labor'],
+    answer: 2,
+    hint: 'Sharing gross returns, a fixed payment, or skill/labor is <em>not</em> evidence of a partnership.',
+    explain: '<strong>Sharing profits and losses</strong> is the strongest evidence. Control and sharing profits are also evidence. Sharing gross returns, contributing skill or labor, and receiving a fixed payment are not.'
+  },
+  {
+    q: '<em>(M20 LPs &amp; LLCs)</em><br>A limited partnership is formed by filing ________ with the state.',
+    options: ['a Certificate of Limited Partnership', 'Articles of Organization', 'a Stock Subscription Agreement', 'a Bond Indenture', 'an Operating Agreement'],
+    answer: 0,
+    hint: 'Articles of Organization are what you file for an LLC, not an LP.',
+    explain: 'An LP is formed by filing a <strong>Certificate of Limited Partnership</strong> with the state. (An LLC files Articles of Organization with the Secretary of State.)'
+  },
+  {
+    q: '<em>(M20 LPs &amp; LLCs)</em><br>An LLC gives its owners limited liability like a corporation, but is taxed like a ________ unless the members vote otherwise.',
+    options: ['corporation', 'trust', 'sole proprietorship', 'partnership'],
+    answer: 3,
+    hint: 'The big tax advantage of an LLC is avoiding double taxation.',
+    explain: 'An LLC is a hybrid: <strong>taxed like a partnership</strong> (no double taxation) with <strong>limited liability</strong> like a corporation.'
+  },
+  {
+    q: '<em>(M22 Shareholder Rights)</em><br>________ rights let a shareholder buy enough newly issued shares to keep the same ownership percentage.',
+    options: ['Participation', 'Preemptive', 'Conversion', 'Inspection', 'Derivative'],
+    answer: 1,
+    hint: 'Shareholder A owns 200 of 1,000 shares. The company issues 1,000 more, and A can buy up to 200 of them.',
+    explain: '<strong>Preemptive rights</strong> protect a shareholder&rsquo;s ownership percentage. In the example, A buys 200 of the 1,000 new shares and still owns 20% (400 of 2,000).'
+  },
+  {
+    q: '<em>(M22 Shareholder Rights)</em><br>With ________ voting, shareholders can pool their votes so the minority is guaranteed some representation on the board.',
+    options: ['straight', 'proxy', 'cumulative', 'majority'],
+    answer: 2,
+    hint: 'In the straight voting example, the majority won all 5 seats. Which method gave the minority 2 seats?',
+    explain: '<strong>Cumulative voting</strong> lets shareholders put all their votes toward one director. In the example, the board ended up 3 majority and 2 minority directors. It is considered &ldquo;best practice&rdquo; and is required in many states.'
+  },
+  {
+    q: '<em>(M22 Shareholder Rights)</em><br>Ignoring the corporate entity and holding the shareholders personally liable is called ________.',
+    options: ['a charging order', 'the business judgment rule', 'partnership by estoppel', 'piercing the corporate veil'],
+    answer: 3,
+    hint: 'Normally a &ldquo;veil&rdquo; separates creditors from shareholders.',
+    explain: '<strong>Piercing the corporate veil.</strong> Typical reasons are the alter ego theory, abuse of the corporate form, and insufficient capitalization.'
+  },
+  {
+    q: '<em>(M23 Corporate Management)</em><br>The ________ protects directors from personal liability for their negligent acts or omissions in corporate governance.',
+    options: ['Business Judgment Rule', 'Responsible Officer Doctrine', 'Securities Act of 1933', 'Statute of Frauds'],
+    answer: 0,
+    hint: 'Think of the Ford Edsel and &ldquo;New Coke&rdquo; in the 80s: bad calls, but no personal liability.',
+    explain: 'The <strong>Business Judgment Rule</strong> protects directors whose decisions turn out badly, like the Ford Edsel or Coke in the 80s.'
+  },
+  {
+    q: '<em>(M23 Corporate Management)</em><br>________ are responsible for the day-to-day management of the corporation and report to the board of directors.',
+    options: ['Shareholders', 'Directors', 'Limited partners', 'Officers', 'Indenture trustees'],
+    answer: 3,
+    hint: 'The board has oversight and policy-level authority. Who does the board hire and supervise?',
+    explain: '<strong>Officers</strong> run day-to-day operations. They are fiduciaries and agents, and they report to the board. Shareholders elect directors, and directors hire and supervise officers.'
+  },
+  {
+    q: '<em>(M24 Catholic Intellectual Tradition)</em><br>The heart of the Catholic intellectual tradition is &ldquo;Fides Quaerens Intellectum,&rdquo; which means ________.',
+    options: ['faith over reason', 'faith seeking understanding', 'knowledge through doubt', 'reason without faith'],
+    answer: 1,
+    hint: '<em>Fides</em> = faith, <em>intellectum</em> = understanding.',
+    explain: '<strong>Faith seeking understanding.</strong> Faith and reason work together rather than against each other.'
+  }
+];
+
+/* ===== QUIZ 2: true or false ===== */
+var lawQuiz2 = [
+  {
+    q: '<em>(M19)</em> A formal written agreement is required to form a partnership.',
+    options: ['True', 'False'], answer: 1,
+    hint: 'Partnerships can be express, implied, or based on estoppel.',
+    explain: '<strong>False.</strong> A partnership is formed by agreement, express <em>or implied</em>. A formal written agreement is generally not required.'
+  },
+  {
+    q: '<em>(M19)</em> A creditor of one partner can seize partnership property to pay that partner&rsquo;s personal debt.',
+    options: ['True', 'False'], answer: 1,
+    hint: 'Who owns partnership property: the partnership or the individual partners?',
+    explain: '<strong>False.</strong> Partnership property belongs to the partnership (tenancy in partnership). A partner&rsquo;s personal creditors must rely on a <strong>charging order</strong>.'
+  },
+  {
+    q: '<em>(M19)</em> A new partner is generally personally liable only for partnership liabilities that arise after they join.',
+    options: ['True', 'False'], answer: 0,
+    hint: 'Think about fairness to someone who wasn&rsquo;t there when the old debts were taken on.',
+    explain: '<strong>True.</strong> A new partner&rsquo;s personal liability is generally limited to liabilities arising <em>after</em> joining the partnership.'
+  },
+  {
+    q: '<em>(M20)</em> Every limited partnership must have at least one general partner, and general partners have unlimited liability.',
+    options: ['True', 'False'], answer: 0,
+    hint: 'An LP needs one or more of each type of partner.',
+    explain: '<strong>True.</strong> Every LP needs at least one general partner (often a corporation), who is personally liable for all LP debts. Limited partners are generally liable only up to their contribution.'
+  },
+  {
+    q: '<em>(M20)</em> LLC members may transfer their management rights to another person, but not their dividend rights.',
+    options: ['True', 'False'], answer: 1,
+    hint: 'One of these two rights can be transferred. Is it the money or the control?',
+    explain: '<strong>False.</strong> It&rsquo;s the reverse: members may transfer <strong>dividend rights</strong>, but not management rights.'
+  },
+  {
+    q: '<em>(M22)</em> Common shareholders are entitled to a dividend whenever the corporation earns a profit.',
+    options: ['True', 'False'], answer: 1,
+    hint: 'Look at the exact wording of the common shareholder rights: vote, receive dividends ____, inspect the books.',
+    explain: '<strong>False.</strong> Common shareholders receive dividends only <strong>if declared</strong> by the board. Their rights are to vote, receive declared dividends, and inspect the books at reasonable times and places.'
+  },
+  {
+    q: '<em>(M22)</em> An agreement to let someone else vote your shares must be in writing.',
+    options: ['True', 'False'], answer: 0,
+    hint: 'Think about proxy agreements and voting trusts.',
+    explain: '<strong>True.</strong> Proxy agreements and voting trusts must be in writing. A proxy is single use, while a voting trust may last many years.'
+  },
+  {
+    q: '<em>(M23)</em> Directors and officers are generally not personally liable to third persons, except in cases such as their own torts or fraud.',
+    options: ['True', 'False'], answer: 0,
+    hint: 'The general rule is &ldquo;not liable.&rdquo; The exceptions are personal tortious actions, fraud, and the Securities Act of 1933.',
+    explain: '<strong>True.</strong> The general rule protects directors and officers. Exceptions include personal tortious actions, fraud, and violations of the Securities Act of 1933.'
+  },
+  {
+    q: '<em>(M24)</em> According to <em>Fides et Ratio</em>, faith and reason are two distinct orders of knowledge that ultimately converge on one single truth.',
+    options: ['True', 'False'], answer: 0,
+    hint: 'John Paul II: the two &ldquo;must finally converge in the discovery of a single whole reality.&rdquo;',
+    explain: '<strong>True.</strong> Faith and reason each have their own methods, but they converge on a single reality whose origin is God (the unity of truth).'
+  },
+  {
+    q: '<em>(M24)</em> In the Catholic intellectual tradition, business is presented as an end in itself.',
+    options: ['True', 'False'], answer: 1,
+    hint: 'Business is good, but what <em>kind</em> of good?',
+    explain: '<strong>False.</strong> Business is good, but it is an <strong>instrumental good</strong>: a means to an end, not an end in itself. Business and law are listed among the utilitarian arts.'
+  }
+];
+
+/* ===== QUIZ 3: fill in the blank (typed) ===== */
+var lawQuiz3 = [
+  {
+    q: '<em>(M19)</em> The end of a partnership is marked by dissolution (an event), ________ (a process), and termination (an event).',
+    accept: ['winding up', 'winding-up', 'wind up', 'windup'],
+    hint: 'It&rsquo;s the process of finishing business and settling accounts. Two words, starts with &ldquo;w.&rdquo;',
+    explain: 'Dissolution &rarr; <strong>winding up</strong> &rarr; termination.'
+  },
+  {
+    q: '<em>(M19)</em> If a person represents a non-partner as a member of the partnership, it creates a partnership by ________, and the &ldquo;ostensible&rdquo; partner has apparent authority.',
+    accept: ['estoppel'],
+    hint: '&ldquo;The law sees what you do.&rdquo; It starts with &ldquo;e.&rdquo;',
+    explain: 'A partnership by <strong>estoppel</strong> (an ostensible partnership) is created by what people represent, not by an actual agreement.'
+  },
+  {
+    q: '<em>(M19)</em> When a partnership&rsquo;s assets are distributed, ________ are paid first, before partners&rsquo; advances and capital contributions.',
+    accept: ['firm creditors', 'creditors', 'partnership creditors', 'outside creditors', 'the firm creditors'],
+    hint: 'The people the partnership owes money to from outside the firm.',
+    explain: 'Priority: (1) <strong>firm creditors</strong>, (2) partners&rsquo; advances, (3) capital contributions, (4) remaining assets to partners pro rata.'
+  },
+  {
+    q: '<em>(M20)</em> An LLC is formed by filing ________ with the Secretary of State.',
+    accept: ['articles of organization', 'the articles of organization', 'articles of organisation'],
+    hint: 'Three words: &ldquo;Articles of ________.&rdquo;',
+    explain: 'An LLC is formed by filing <strong>Articles of Organization</strong> with the Secretary of State and needs one or more members.'
+  },
+  {
+    q: '<em>(M20)</em> An LLC is governed by a state enabling statute and by the provisions in its ________ agreement.',
+    accept: ['operating'],
+    hint: 'It&rsquo;s the LLC version of a partnership agreement or bylaws.',
+    explain: 'LLCs are governed by the state statute and their <strong>operating</strong> agreement.'
+  },
+  {
+    q: '<em>(M22)</em> Company A has $1,000,000 in assets, $300,000 in liabilities, and 10,000 shares outstanding. Its book value per share is $________.',
+    accept: ['70', '$70', '70.00', '$70.00'],
+    hint: 'Book value = (assets &minus; liabilities) &divide; shares outstanding.',
+    explain: '($1,000,000 &minus; $300,000) &divide; 10,000 = $700,000 &divide; 10,000 = <strong>$70 per share</strong>.'
+  },
+  {
+    q: '<em>(M22)</em> ________ stock has some type of preference over common stock, usually for dividends or liquidation rights.',
+    accept: ['preferred'],
+    hint: 'Its name tells you it gets &ldquo;preference.&rdquo;',
+    explain: '<strong>Preferred</strong> stock can be cumulative or non-cumulative and may have participation or conversion rights.'
+  },
+  {
+    q: '<em>(M23)</em> A ________ is the number of shareholders needed to conduct a valid meeting.',
+    accept: ['quorum'],
+    hint: 'Starts with &ldquo;q.&rdquo;',
+    explain: 'A <strong>quorum</strong> is the minimum needed for the meeting&rsquo;s votes to count.'
+  },
+  {
+    q: '<em>(M23)</em> Under the ________ doctrine, corporate officers can be held criminally liable under some statutes when they fail to follow appropriate regulations.',
+    accept: ['responsible officer', 'responsible officers', 'responsible corporate officer'],
+    hint: 'Two words, and the second one is &ldquo;officer.&rdquo;',
+    explain: 'The <strong>Responsible Officer</strong> Doctrine lets some federal and state statutes impose criminal liability on officers.'
+  },
+  {
+    q: '<em>(M24)</em> Being created in God&rsquo;s image, we inherently receive intellect and free ________.',
+    accept: ['will'],
+    hint: 'Intellect = we think. ________ = we choose.',
+    explain: 'Intellect means we <strong>think</strong>; free <strong>will</strong> means we <strong>choose</strong>.'
+  }
+];
+
+Study.quiz(document.getElementById('law-quiz1'), lawQuiz1);
+Study.quiz(document.getElementById('law-quiz2'), lawQuiz2);
+Study.quiz(document.getElementById('law-quiz3'), lawQuiz3);
+</script>
 
 </body>
 </html>

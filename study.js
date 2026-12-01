@@ -66,7 +66,7 @@
   }
 
   function normalize(s) {
-    return String(s).toLowerCase().replace(/[^a-z0-9%$.]+/g, ' ').trim();
+    return String(s).toLowerCase().replace(/[^a-z0-9%$.]+/g, ' ').trim().replace(/^(the|a|an) /, '');
   }
 
   /* =================================================================
