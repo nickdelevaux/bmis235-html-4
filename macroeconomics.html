@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!--
+  Author: Nick Delevaux
+  GU username: YOUR-GU-USERNAME
+  Course: BMIS 235 - HTML-4
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nick Delevaux">
+<title>Macroeconomics</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="macroeconomics.html" aria-current="page">Macroeconomics</a>
+    <a href="business-law.html">Business Law</a>
+    <a href="accounting.html">Accounting</a>
+</nav>
+
+<h1>Macroeconomics</h1>
+<p style="text-align:center;">Chapter 16: Fiscal Policy</p>
+
+<div class="study">
+
+  <!-- Flashcards -->
+  <section class="study-section" aria-labelledby="fc-heading">
+    <h2 id="fc-heading" class="study-heading">Flashcards</h2>
+    <p class="study-intro">Click the card to flip it. Mark each one &ldquo;Got it&rdquo; or &ldquo;Still learning,&rdquo; then practice the ones you missed.</p>
+    <div id="econ-flashcards"></div>
+  </section>
+
+  <!-- Word problems -->
+  <section class="study-section" aria-labelledby="wp-heading">
+    <h2 id="wp-heading" class="study-heading">Practice Word Problems</h2>
+    <p class="study-intro">Work it out on paper first. Use a hint if you get stuck, then check the answer.</p>
+    <div id="econ-problems"></div>
+  </section>
+
+</div>
+
+<footer>Built by Nick Delevaux &middot; BMIS 235</footer>
+
+<script src="study.js"></script>
+<script>
+/* ===== FLASHCARDS: Chapter 16 slides ===== */
+var econCards = [
+  {
+    q: 'What is fiscal policy?',
+    a: 'The use of <strong>government spending and taxes</strong> to influence the economy. It must be legislated and approved by Congress and the president.' +
+       '<br><br>Compare: <em>monetary policy</em> uses the money supply to influence the economy.'
+  },
+  {
+    q: 'What is expansionary fiscal policy?',
+    a: 'The government <strong>increases spending (G)</strong> or <strong>decreases taxes (T)</strong> to stimulate the economy.' +
+       '<ul><li>Higher G raises AD directly</li><li>Lower taxes raise consumption (C), which raises AD</li></ul>' +
+       'Used during recessions to shift AD back up without waiting for SRAS to adjust.'
+  },
+  {
+    q: 'What is contractionary fiscal policy?',
+    a: 'The government <strong>decreases spending</strong> or <strong>increases taxes</strong> to slow the economy (decrease AD). Used to:' +
+       '<ul><li>Pay off debt built up during bad times</li><li>Cool an &ldquo;overheated&rdquo; economy and reduce upward pressure on the price level (inflation)</li></ul>'
+  },
+  {
+    q: 'What is countercyclical fiscal policy?',
+    a: 'Using fiscal policy to <strong>&ldquo;smooth out&rdquo; business cycles</strong>:' +
+       '<ul><li>Expansionary policy during recessions</li><li>Contractionary policy during expansions</li></ul>' +
+       'Its theoretical foundation is <strong>Keynesian economics</strong>: low real GDP and high unemployment come from a lack of spending (demand).'
+  },
+  {
+    q: 'What is the marginal propensity to consume (MPC)?',
+    a: 'The <strong>portion of additional income that is spent</strong> on consumption (the rest is saved).' +
+       '<ul><li>0 &le; MPC &le; 1</li><li>MPC differs from person to person</li><li>Lower-income people and countries have a <strong>higher</strong> MPC</li></ul>'
+  },
+  {
+    q: 'What is the spending multiplier formula?',
+    a: '<strong>Multiplier = 1 &divide; (1 &minus; MPC)</strong>' +
+       '<br><br>Total impact on AD = multiplier &times; initial change in spending.' +
+       '<br><br>Example: MPC = 0.75 &rarr; multiplier = 4, so $100 million of new spending raises AD by $400 million. A higher MPC means a larger multiplier.'
+  },
+  {
+    q: 'What are the three shortcomings of fiscal policy?',
+    a: '<ol><li><strong>Time lags</strong>: policy takes time to recognize, pass, and take effect</li>' +
+       '<li><strong>Crowding out</strong>: government spending replaces private spending</li>' +
+       '<li><strong>Savings adjustments</strong>: people expect higher future taxes to pay off the deficit, so they save more today and consume less</li></ol>'
+  },
+  {
+    q: 'Name the three time lags, and what helps solve them.',
+    a: '<ul><li><strong>Recognition lag</strong>: GDP data comes out quarterly and gets revised</li>' +
+       '<li><strong>Implementation lag</strong>: the policy must pass as legislation</li>' +
+       '<li><strong>Impact lag</strong>: multiplier effects take time to show up</li></ul>' +
+       '<strong>Solution: automatic stabilizers</strong>, programs that respond on their own, such as progressive income taxes, corporate profit taxes, unemployment compensation, and welfare programs.'
+  },
+  {
+    q: 'What is crowding out?',
+    a: 'When <strong>private spending falls in response to government spending</strong>.' +
+       '<ul><li>If the government buys something for you, you don&rsquo;t buy it yourself</li>' +
+       '<li>Government borrowing raises demand for loanable funds, which <strong>raises interest rates</strong>, which discourages private spending and investment</li></ul>' +
+       'Result: AD rises by less (or not at all), but the deficit and debt still go up.'
+  },
+  {
+    q: 'What is supply-side fiscal policy?',
+    a: 'Using the same tools (spending and taxes) to <strong>shift LRAS</strong> instead of AD, by changing resources, technology, or institutions. It is a long-run growth policy.' +
+       '<ul><li>R&amp;D tax credits &rarr; technology</li><li>Education subsidies or tax breaks &rarr; labor resources</li>' +
+       '<li>Lower corporate profit tax rates &rarr; efficiency</li><li>Lower marginal income tax rates &rarr; labor productivity</li></ul>'
+  }
+];
+
+/* ===== WORD PROBLEMS: Chapter 16 slides ===== */
+var econProblems = [
+  {
+    q: '<strong>The Spending Multiplier</strong><br>' +
+       'Country A&rsquo;s government increases spending by <strong>$200 million</strong>. The average MPC in Country A is <strong>0.8</strong>.' +
+       '<ol type="a"><li>What is the spending multiplier in Country A?</li>' +
+       '<li>What is the total impact on aggregate demand (AD)?</li>' +
+       '<li>Country B also spends $200 million, but its MPC is <strong>0.5</strong>. What is the total impact there?</li>' +
+       '<li>Which country gets the bigger boost, and why?</li></ol>',
+    hints: [
+      'Multiplier = 1 &divide; (1 &minus; MPC).',
+      'Total impact = multiplier &times; the initial change in spending.',
+      'For part (d), think about how much of each extra dollar people re-spend versus save.'
+    ],
+    answer: '<ol type="a"><li>Multiplier = <strong>5</strong></li>' +
+            '<li>Total impact = <strong>$1,000 million ($1 billion)</strong></li>' +
+            '<li>Country B: multiplier = 2, total impact = <strong>$400 million</strong></li>' +
+            '<li><strong>Country A</strong>, because its higher MPC means more of each dollar gets spent again.</li></ol>',
+    explain: '<p><strong>Country A:</strong> 1 &divide; (1 &minus; 0.8) = 1 &divide; 0.2 = 5. Then 5 &times; $200M = $1,000M.</p>' +
+             '<p>Round by round: workers get $200M and spend $160M; the next people spend $128M; then $102.4M&hellip; and all the rounds add up to $1 billion.</p>' +
+             '<p><strong>Country B:</strong> 1 &divide; (1 &minus; 0.5) = 2. Then 2 &times; $200M = $400M.</p>' +
+             '<p><strong>Takeaway:</strong> a higher MPC means a larger multiplier. Lower-income people have higher MPCs, so a stimulus raises AD the most when it goes to people who will spend it.</p>'
+  },
+  {
+    q: '<strong>Deficits, Debt, and the Multiplier</strong><br>' +
+       'During a recession, the government increases spending by <strong>$500 billion</strong> to raise AD. Because incomes fall and unemployment rises, tax revenue also falls by <strong>$100 billion</strong>.' +
+       '<ol type="a"><li>How much does the government have to borrow, and how does it borrow?</li>' +
+       '<li>By how much do the budget deficit and debt increase?</li>' +
+       '<li>If the MPC is <strong>0.75</strong> and there is no crowding out, what is the total impact of the $500 billion on AD?</li>' +
+       '<li>Give one reason the real impact on AD could be smaller.</li></ol>',
+    hints: [
+      'The government has to cover <em>both</em> the new spending and the lost tax revenue.',
+      'The government borrows by selling Treasury securities (bonds).',
+      'Multiplier = 1 &divide; (1 &minus; 0.75). Apply it only to the $500 billion of new spending.',
+      'Think about the three shortcomings of fiscal policy.'
+    ],
+    answer: '<ol type="a"><li>It borrows <strong>$600 billion</strong> by <strong>selling Treasury securities (bonds)</strong>.</li>' +
+            '<li>The deficit and debt both rise by <strong>$600 billion</strong>, which is more than the $500 billion spending increase.</li>' +
+            '<li>Multiplier = 4, so AD rises by <strong>$2,000 billion ($2 trillion)</strong>.</li>' +
+            '<li>Any of: <strong>crowding out</strong>, <strong>savings adjustments</strong>, or <strong>time lags</strong>.</li></ol>',
+    explain: '<p><strong>(a and b)</strong> New spending ($500B) + lost tax revenue ($100B) = $600B that has to be borrowed. This is why expansionary policy in a recession raises the deficit and debt by <em>more</em> than the spending increase.</p>' +
+             '<p><strong>(c)</strong> 1 &divide; (1 &minus; 0.75) = 1 &divide; 0.25 = 4. Then 4 &times; $500B = $2,000B.</p>' +
+             '<p><strong>(d)</strong> Government borrowing pushes up interest rates and lowers private spending (crowding out). People may save for the higher future taxes they expect (savings adjustments). And by the time the policy passes and takes effect, the economy may have already changed (time lags).</p>'
+  }
+];
+
+Study.flashcards(document.getElementById('econ-flashcards'), econCards, 'econ-ch16-missed');
+Study.problems(document.getElementById('econ-problems'), econProblems);
+</script>
+
+</body>
+</html>
